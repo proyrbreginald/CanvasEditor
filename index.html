@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>画布编辑器</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">画布编辑器</div>
+            <div class="file-operations">
+                <button id="new-canvas" title="新建"><i class="fas fa-file"></i> 新建</button>
+                <button id="open-file" title="打开"><i class="fas fa-folder-open"></i> 打开</button>
+                <button id="save-file" title="保存"><i class="fas fa-save"></i> 保存</button>
+                <button id="export-image" title="导出"><i class="fas fa-file-export"></i> 导出</button>
+                <button id="print-canvas" title="打印"><i class="fas fa-print"></i> 打印</button>
+            </div>
+            <div class="edit-operations">
+                <button id="undo" title="撤销"><i class="fas fa-undo"></i></button>
+                <button id="redo" title="重做"><i class="fas fa-redo"></i></button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="toolbar">
+                <div class="tool-section">
+                    <h3>工具</h3>
+                    <button id="select-tool" class="tool-btn active" title="选择工具"><i class="fas fa-mouse-pointer"></i></button>
+                    <button id="move-tool" class="tool-btn" title="移动画布"><i class="fas fa-arrows-alt"></i></button>
+                    <button id="draw-tool" class="tool-btn" title="绘制工具"><i class="fas fa-pencil-alt"></i></button>
+                    <button id="shape-tool" class="tool-btn" title="形状工具"><i class="fas fa-shapes"></i></button>
+                    <button id="text-tool" class="tool-btn" title="文本工具"><i class="fas fa-font"></i></button>
+                    <button id="image-tool" class="tool-btn" title="图片工具"><i class="fas fa-image"></i></button>
+
+                </div>
+                
+                <div class="tool-section shapes-panel" style="display: none;">
+                    <h3>形状</h3>
+                    <button class="shape-btn" data-shape="rect" title="矩形"><i class="fas fa-square"></i></button>
+                    <button class="shape-btn" data-shape="circle" title="圆形"><i class="fas fa-circle"></i></button>
+                    <button class="shape-btn" data-shape="triangle" title="三角形"><i class="fas fa-play"></i></button>
+                    <button class="shape-btn" data-shape="line" title="直线"><i class="fas fa-minus"></i></button>
+                    <button class="shape-btn" data-shape="ellipse" title="椭圆"><i class="fas fa-circle"></i></button>
+                    <button class="shape-btn" data-shape="star" title="五角星"><i class="fas fa-star"></i></button>
+                </div>
+                
+
+                
+                <div class="tool-section">
+                    <h3>属性</h3>
+                    <div class="property-item">
+                        <label for="stroke-color">线条颜色:</label>
+                        <input type="color" id="stroke-color" value="#000000">
+                    </div>
+                    <div class="property-item">
+                        <label for="stroke-opacity">线条透明度:</label>
+                        <input type="range" id="stroke-opacity" min="0" max="1" step="0.01" value="1">
+                        <span id="stroke-opacity-value">100%</span>
+                    </div>
+                    <div class="property-item">
+                        <label for="fill-color">填充颜色:</label>
+                        <input type="color" id="fill-color" value="#ffffff">
+                    </div>
+                    <div class="property-item">
+                        <label for="fill-opacity">填充透明度:</label>
+                        <input type="range" id="fill-opacity" min="0" max="1" step="0.01" value="1">
+                        <span id="fill-opacity-value">100%</span>
+                    </div>
+                    <div class="property-item">
+                        <label for="stroke-width">线条宽度:</label>
+                        <input type="range" id="stroke-width" min="1" max="20" value="2">
+                        <span id="stroke-width-value">2</span>
+                    </div>
+                    <div class="property-item">
+                        <label for="border-radius">圆角大小:</label>
+                        <input type="range" id="border-radius" min="0" max="50" value="0">
+                        <span id="border-radius-value">0</span>
+                    </div>
+                    
+                    <h3>画布设置</h3>
+                    <div class="property-item">
+                        <label for="canvas-width">宽度:</label>
+                        <input type="number" id="canvas-width" min="100" max="3000" value="800">
+                    </div>
+                    <div class="property-item">
+                        <label for="canvas-height">高度:</label>
+                        <input type="number" id="canvas-height" min="100" max="3000" value="600">
+                    </div>
+                    <div class="property-item">
+                        <button id="apply-canvas-size">应用尺寸</button>
+                    </div>
+                    <div class="property-item">
+                        <label for="canvas-zoom">缩放:</label>
+                        <input type="range" id="canvas-zoom" min="10" max="200" value="100">
+                        <span id="zoom-value">100%</span>
+                    </div>
+                    <div class="property-item">
+                        <label for="max-stroke-width">线条宽度最大值:</label>
+                        <input type="number" id="max-stroke-width" min="10" max="100" value="20">
+                        <button id="apply-max-stroke-width">应用</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <canvas id="canvas"></canvas>
+            </div>
+            
+            <div class="layers-panel">
+                <div class="panel-header">
+                    <h3>图层</h3>
+                    <div class="layer-actions">
+                    <button id="delete-layer" title="删除图层"><i class="fas fa-trash"></i></button>
+                    <button id="create-folder" title="创建文件夹">📁</button>
+                </div>
+                </div>
+                <div class="layers-list" id="layers-list">
+                    <!-- 图层列表将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 模态框 -->
+    <div class="modal" id="export-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>导出图片</h2>
+            <div class="export-options">
+                <div class="option-group">
+                    <label for="export-format">格式:</label>
+                    <select id="export-format">
+                        <option value="png">PNG</option>
+                        <option value="jpeg">JPEG</option>
+                        <option value="svg">SVG</option>
+                    </select>
+                </div>
+                <div class="option-group">
+                    <label for="export-quality">质量:</label>
+                    <input type="range" id="export-quality" min="0.1" max="1.0" step="0.1" value="0.8">
+                    <span id="quality-value">80%</span>
+                </div>
+                <div class="option-group">
+                    <button id="download-btn">下载</button>
+                </div>
+            </div>
+            <div class="export-preview">
+                <h3>预览</h3>
+                <div id="export-preview-container"></div>
+            </div>
+        </div>
+    </div>
+    
+    <input type="file" id="file-input" accept="image/*" style="display: none;">
+    <input type="file" id="open-project-input" accept=".json" style="display: none;">
+    
+    <!-- 加载Fabric.js库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/4.5.0/fabric.min.js"></script>
+    <!-- 加载自定义脚本 -->
+    <script src="scripts/canvas.js"></script>
+    <script src="scripts/layers.js"></script>
+    <script src="scripts/shapes.js"></script>
+    <script src="scripts/tools.js"></script>
+
+    <script src="scripts/file-operations.js"></script>
+    <script src="scripts/main.js"></script>
+    <script src="verify-layer-sync.js"></script>
+</body>
+</html>
